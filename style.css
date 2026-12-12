@@ -1,0 +1,508 @@
+/* Reset e impostazioni base fluide */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-page: #f4f7f2;
+    --bg-card: #ffffff;
+    --green-dark: #4f8f00;
+    --green-dark-hover: #3f7300;
+    --green-light: #dff0ce;
+    --green-bg-soft: #f7fbf3;
+    --orange-btn: #e03e00;
+    --orange-btn-hover: #bd3400;
+    --text-main: #1f241d;
+    --text-muted: #687066;
+    --border-soft: #dce3d7;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.5;
+    padding: 24px 4%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* Contenitore principale fluido in percentuale */
+.app-container {
+    width: 92%;
+    max-width: 540px;
+    background-color: var(--bg-card);
+    border-radius: 16px;
+    padding: 28px 5%;
+    box-shadow: 0 10px 30px rgba(25, 40, 15, 0.08);
+    border: 1px solid var(--border-soft);
+    text-align: center;
+}
+
+h1 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 22px;
+    color: var(--text-main);
+    text-align: center;
+}
+
+/* Gestione delle viste */
+.view[hidden],
+.tab-panel[hidden] {
+    display: none !important;
+}
+
+/* --- TAB DI SELEZIONE MODALITÀ --- */
+.tabs {
+    display: flex;
+    width: 80%;
+    max-width: 340px;
+    margin: 0 auto 20px auto;
+    background-color: #f1f4ee;
+    padding: 4px;
+    border-radius: 10px;
+}
+
+.tab-btn {
+    flex: 1;
+    width: 50%;
+    padding: 9px 10px;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.tab-btn.active {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* --- VISTA A: ETICHETTE / TAG --- */
+.tags-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 4%;
+    margin-bottom: 16px;
+}
+
+.tag-item {
+    position: relative;
+    width: 48%;
+    padding: 11px 14px;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 600;
+    background-color: #fafcf9;
+    color: var(--text-main);
+    word-break: break-word;
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+.tag-item:hover {
+    border-color: #b7c9aa;
+}
+
+.tag-remove {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid #d0d7cb;
+    background-color: #ffffff;
+    color: #555555;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.tag-remove:hover {
+    background-color: #ffe8e5;
+    color: #c62828;
+    border-color: #f5b7b1;
+}
+
+/* Input aggiunta tag */
+.add-tag-form {
+    display: flex;
+    width: 72%;
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+.add-tag-form input {
+    width: 80%;
+    padding: 10px 14px;
+    border: 1px solid #c5d1bc;
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    background-color: var(--green-bg-soft);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.add-tag-form input:focus {
+    border-color: var(--green-dark);
+    background-color: #ffffff;
+}
+
+.add-tag-form button {
+    width: 20%;
+    border: 1px solid var(--green-dark);
+    border-radius: 0 10px 10px 0;
+    background-color: var(--green-light);
+    color: #2b4c00;
+    font-size: 1.35rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.add-tag-form button:hover {
+    background-color: #cbe5b0;
+}
+
+/* --- VISTA B: AREA DI TESTO E IMPORT FILE --- */
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #9fd468;
+    border-radius: 10px;
+    background-color: var(--green-bg-soft);
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+textarea:focus {
+    border-color: var(--green-dark);
+    background-color: #ffffff;
+}
+
+.file-import {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.file-label {
+    display: inline-block;
+    padding: 7px 14px;
+    background-color: #f1f4ee;
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.file-label:hover {
+    background-color: #e5ece0;
+}
+
+input[type="file"] {
+    font-size: 0.82rem;
+    max-width: 100%;
+    color: var(--text-muted);
+}
+
+/* Separatore */
+.divider {
+    border: none;
+    border-top: 1px solid #e7ede2;
+    margin: 22px 0;
+}
+
+/* Contatore rapido candidati sopra il numero vincitori */
+.participants-summary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.summary-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.badge {
+    background-color: var(--green-light);
+    color: #2b4c00;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+}
+
+/* Impostazione numero vincitori */
+.winners-setting {
+    margin-bottom: 24px;
+}
+
+.winners-setting label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.winners-setting input {
+    width: 42%;
+    max-width: 160px;
+    margin: 0 auto;
+    display: block;
+    padding: 10px 12px;
+    border: 1px solid #c5d1bc;
+    border-radius: 10px;
+    background-color: var(--green-bg-soft);
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    outline: none;
+}
+
+.winners-setting input:focus {
+    border-color: var(--green-dark);
+    background-color: #ffffff;
+}
+
+/* --- PULSANTI PRINCIPALI --- */
+.primary-btn {
+    width: 78%;
+    max-width: 340px;
+    margin: 0 auto;
+    display: block;
+    padding: 14px 20px;
+    background-color: var(--green-dark);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(79, 143, 0, 0.25);
+    transition: background-color 0.2s, transform 0.12s;
+}
+
+.primary-btn:hover {
+    background-color: var(--green-dark-hover);
+}
+
+.primary-btn:active {
+    transform: scale(0.99);
+}
+
+.secondary-btn {
+    width: 65%;
+    max-width: 280px;
+    margin: 22px auto 0 auto;
+    display: block;
+    padding: 12px 20px;
+    background-color: var(--orange-btn);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(224, 62, 0, 0.2);
+    transition: background-color 0.2s, transform 0.12s;
+}
+
+.secondary-btn:hover {
+    background-color: var(--orange-btn-hover);
+}
+
+.secondary-btn:active {
+    transform: scale(0.99);
+}
+
+/* --- FASE 2: SLOT MACHINE --- */
+.slot-machine {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.slot-window {
+    position: relative;
+    width: 76%;
+    max-width: 320px;
+    height: 300px;
+    border: 1px solid #c5d1bc;
+    border-radius: 12px;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.08), 0 8px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.slot-window::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+            rgba(255, 255, 255, 0.88) 0%,
+            rgba(255, 255, 255, 0.15) 35%,
+            rgba(255, 255, 255, 0) 50%,
+            rgba(255, 255, 255, 0.15) 65%,
+            rgba(255, 255, 255, 0.88) 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.slot-reel {
+    will-change: transform;
+}
+
+.slot-item {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 0 12px;
+    text-align: center;
+}
+
+.slot-highlight {
+    position: absolute;
+    top: 120px;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    border-top: 1.5px solid #6c8a47;
+    border-bottom: 1.5px solid #6c8a47;
+    background-color: rgba(164, 219, 130, 0.36);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.pointer {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+}
+
+.pointer.left {
+    left: 0;
+    border-left: 13px solid #b83232;
+}
+
+.pointer.right {
+    right: 0;
+    border-right: 13px solid #b83232;
+}
+
+/* --- FASE 3: RISULTATO FINALE --- */
+#result-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.result-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.winners-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 90%;
+    max-width: 380px;
+    margin: 0 auto;
+}
+
+.winner-card {
+    background-color: var(--green-light);
+    border: 1px solid #b7d698;
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: center;
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #1c3300;
+    box-shadow: 0 4px 12px rgba(79, 143, 0, 0.12);
+}
+
+/* --- OTTIMIZZAZIONE SMARTPHONE --- */
+@media (max-width: 600px) {
+    body {
+        padding: 14px 3%;
+    }
+
+    .app-container {
+        width: 100%;
+        padding: 20px 5%;
+        border-radius: 14px;
+    }
+
+    h1 {
+        font-size: 1.45rem;
+    }
+
+    .tabs,
+    .add-tag-form,
+    .primary-btn,
+    .secondary-btn,
+    .winners-box {
+        width: 100%;
+        max-width: none;
+    }
+
+    .tag-item {
+        width: 100%;
+    }
+
+    .winners-setting input {
+        width: 48%;
+    }
+
+    .slot-window {
+        width: 92%;
+    }
+}

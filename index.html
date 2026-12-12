@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estrazione Nomi Casuali</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app-container">
+        <h1>Sorteggio Candidati</h1>
+
+        <!-- FASE 1: INSERIMENTO PARTECIPANTI -->
+        <section id="setup-view" class="view active">
+
+            <!-- Selettore modalità (Tab) -->
+            <div class="tabs" role="tablist">
+                <button type="button" id="tab-text" class="tab-btn" role="tab" aria-selected="false">
+                    Area di testo
+                </button>
+                <button type="button" id="tab-tags" class="tab-btn active" role="tab" aria-selected="true">
+                    Etichette / Tag
+                </button>
+            </div>
+
+            <!-- Vista A: Modalità Etichette / Tag -->
+            <div id="panel-tags" class="tab-panel active">
+                <div id="tags-list" class="tags-grid"></div>
+
+                <div class="add-tag-form">
+                    <input type="text" id="tag-input" placeholder="Aggiungi qui..." autocomplete="off">
+                    <button type="button" id="add-tag-btn" aria-label="Aggiungi partecipante">+</button>
+                </div>
+            </div>
+
+            <!-- Vista B: Modalità Area di testo + Importazione file -->
+            <div id="panel-text" class="tab-panel" hidden>
+                <textarea id="names-textarea" rows="6"
+                    placeholder="Inserisci i nomi separati da virgola o a capo..."></textarea>
+
+                <div class="file-import">
+                    <label for="file-input" class="file-label">Importa da CSV o TXT</label>
+                    <input type="file" id="file-input" accept=".csv,.txt">
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- Contatore rapido candidati subito sopra il numero vincitori -->
+            <div class="participants-summary">
+                <span class="summary-label">Candidati totali:</span>
+                <span id="participant-count" class="badge" title="Numero totale di candidati">0</span>
+            </div>
+
+            <!-- Impostazione numero vincitori -->
+            <div class="winners-setting">
+                <label for="winners-count">Numero di vincitori</label>
+                <input type="number" id="winners-count" value="1" min="1">
+            </div>
+
+            <!-- Pulsante avvio -->
+            <button type="button" id="spin-btn" class="primary-btn">
+                Gira la ruota
+            </button>
+        </section>
+
+        <!-- FASE 2: ANIMAZIONE SLOT MACHINE -->
+        <section id="slot-view" class="view" hidden>
+            <div class="slot-machine">
+                <div class="slot-window">
+                    <div id="slot-reel" class="slot-reel"></div>
+                    <div class="slot-highlight">
+                        <span class="pointer left"></span>
+                        <span class="pointer right"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FASE 3: RISULTATO FINALE -->
+        <section id="result-view" class="view" hidden>
+            <p class="result-label">Vincitore estratto</p>
+            <div id="winners-display" class="winners-box"></div>
+
+            <button type="button" id="edit-btn" class="secondary-btn">
+                Rieditare
+            </button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
